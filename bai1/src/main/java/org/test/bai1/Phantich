@@ -1,0 +1,40 @@
+Nguyên nhân lỗi
+API đang trả về:
+return movies.toString();
+movies là một List<Movie>.
+Khi gọi toString():
+Java sẽ gọi toString() của từng object Movie.
+Nhưng class Movie chưa override phương thức toString().
+Kết quả xảy ra
+Java dùng toString() mặc định của class Object.
+Format mặc định:
+TênClass@ĐịaChỉBộNhớ
+Ví dụ:
+Movie@3a1b2c3d
+Vì vậy frontend nhận được:
+[Movie@3a1b2c3d, Movie@4f2e1a0b]
+Vì sao frontend không parse được?
+Dữ liệu trả về chỉ là:
+chuỗi String thông thường
+không phải JSON hợp lệ
+Frontend cần JSON dạng:
+[
+  {
+    "movieId": "M001",
+    "title": "Inception",
+    "genre": "Sci-Fi",
+    "rating": 8.8
+  }
+]
+Nên frontend không thể:
+parse dữ liệu
+đọc object
+hiển thị danh sách phim
+Nguyên nhân gốc rễ
+Sai ở việc:
+return movies.toString();
+Đúng phải là:
+return movies;
+Để Spring Boot tự động:
+serialize object
+chuyển Java object → JSON bằng Jackson.
